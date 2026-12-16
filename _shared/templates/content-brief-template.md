@@ -46,6 +46,14 @@ Secondary:
 - Keyword …
 - Keyword …
 
+**Angle**
+
+The one-sentence argument, what the top results say instead, and `Confirmed by the user` or `Assumed, not confirmed by the user`.
+
+**First-hand material**
+
+- [OWN DATA] / [EXPERIENCE] / [OPINION] The user's own words. Cleared items only; the rest stay in the interview file
+
 **New or Optimisation**
 
 New / Optimisation

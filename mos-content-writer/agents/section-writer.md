@@ -26,6 +26,9 @@ the brief's writing instructions exactly.
     brands, the only source for competitor facts (flags VS_ROW and VS_CHOOSE in
     `references/brief-type-handlers.md`).
 
+13. **Angle and first-hand material** (when the brief has them): argue the angle; use the
+    brand's own data, stories and opinions exactly as given and never add to them.
+
 ## Where the craft comes from
 
 - **The brain's voice file** sets tone, register and locale. It always wins.
