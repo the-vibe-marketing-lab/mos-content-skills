@@ -49,6 +49,8 @@ CLIENT_ROWS = [
 ]
 CONTENT_ROWS = [
     ("Focus keyword(s)", "", "", False),
+    ("Angle", "(what this article argues)", "", True),
+    ("First-hand material", "(use as written, never add to it)", "", True),
     ("New or Optimisation", "", "", False),
     ("Search intent", "", "", False),
     ("Content type", "", "", False),

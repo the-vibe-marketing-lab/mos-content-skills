@@ -116,6 +116,9 @@ If this phase fails, stop and route the user back to a brief skill. Never invent
      `Content Guidelines` and `Publishing Guidelines` (URL slug, title tag, meta description).
    - The outline: heading structure plus each section's writing instructions.
    - `Research Pages`, `Internal Linking` (URL plus anchor), `Word Count`, `Focus keyword(s)`.
+   - **`Angle` and `First-hand material`**, when the brief has them. The angle is the argument
+     every section helps make. First-hand material is the brand's own data, experience and
+     opinion: use it only as written.
    - **Awareness stage and market sophistication** (the brief's `Buying journey` or
      `Awareness Stage` field). This is where the copy starts, so carry it into every
      section. If the brief has neither, infer it once from search intent and the search
@@ -210,7 +213,10 @@ For each section:
    - **Research basis:** the brief's audience fields and awareness stage as the reader
      sketch, the reader quotes from Phase 1 when they exist, and this section's research
      notes. This is the documented research basis the agent requires.
-   - **The one idea:** the heading and the point this section must land.
+   - **The one idea:** the heading and the point this section must land, plus the brief's
+     `Angle` so the section argues it.
+   - **First-hand material** for this section, word for word. The agent may not add results,
+     stories or "in our experience" claims beyond it.
    - **Awareness stage and market sophistication** from Phase 0.
    - **Hook structure:** only when the section needs one (usually the introduction).
    - **best-x-for-y pick entries and the methodology block:** this entry's rows from

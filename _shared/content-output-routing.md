@@ -70,12 +70,12 @@ The script needs only the Python standard library. It fills the Research, Brand,
 The builder matches rows by label, so every brief skill emits these exact section headers and bold labels. Each `**Label**` sits on its own line with a blank line after it.
 
 - `## Brand Guidelines` (legacy `## Client Guidelines` is accepted): `**Customer Avatar**`, `**Tone of Voice**`, `**Restrictions and Guidelines**`, `**USPs**`, optional `**Author / Byline**`
-- `## Content Guidelines`: `**Focus keyword(s)**`, `**New or Optimisation**`, `**Search intent**`, `**Content type**`, `**Buying journey**` (legacy `**Awareness Stage**` is accepted), `**Internal Linking**`, `**External Linking**`, `**Target audience**`, `**Word Count**`, `**What is missing in the SERPs?**`, `**Previous Content Examples**`, `**Content Goals**`, `**Featured Snippet**`, `**AI Search Visibility**`, `**Term Targets**`, `**Surfer SEO**`, `**Research Pages**`
+- `## Content Guidelines`: `**Focus keyword(s)**`, optional `**Angle**` and `**First-hand material**`, `**New or Optimisation**`, `**Search intent**`, `**Content type**`, `**Buying journey**` (legacy `**Awareness Stage**` is accepted), `**Internal Linking**`, `**External Linking**`, `**Target audience**`, `**Word Count**`, `**What is missing in the SERPs?**`, `**Previous Content Examples**`, `**Content Goals**`, `**Featured Snippet**`, `**AI Search Visibility**`, `**Term Targets**`, `**Surfer SEO**`, `**Research Pages**`
 - `## Publishing Guidelines`: `**URL slug**`, `**Title tag**`, `**Meta description**`, `**Additional publishing notes**`
 - `## Article Outline`: the writer outline as real Markdown headings (`#`, `##`, `###`)
 - Internal sections after the outline (`## Schema Spec`, `## Cluster / Funnel Context`, `## API Data Notes`) are moved to the end under `# Supporting Notes`.
 
-A labelled field with no matching row is appended to its table, never dropped. Optional rows (Topical map, Featured Snippet, Map Pack, Surfer SEO, Author / Byline) disappear when empty; any other empty row reads "Not provided".
+A labelled field with no matching row is appended to its table, never dropped. Optional rows (Angle, First-hand material, Topical map, Featured Snippet, Map Pack, Surfer SEO, Author / Byline) disappear when empty; any other empty row reads "Not provided".
 
 ### What goes in each field
 
