@@ -1,6 +1,6 @@
 ---
 name: mos-content-humanizer
-description: "MarketingOS humanizer: rewrites AI-sounding copy inside a MarketingOS brain so it reads as human-written in the brain's own voice, without changing what it says. Uses the vendored Humanizer pattern set (blader/humanizer, MIT) plus digests of Wikipedia's 'Signs of AI writing' and the StoryScope narrative-tells research, at sentence, page and structure level: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes, inflation, sales language, stock AI words, decorative bold. Runs automatically as a mandatory step inside mos-content-writer (on the full draft) and inside mos-content-brief and mos-content-best-x-for-y (on the copy each brief drafts). Triggers: 'humanize this', 'humanize this content', 'make this sound human', 'remove the AI tells', 'run the humanizer'. NOT FOR audit-only questions ('is this AI slop?', 'is this ready to ship?'): those go to mos-proofread. NOT FOR general text outside a MarketingOS brain (use humanizer)."
+description: "MarketingOS humanizer: makes AI-sounding copy read as human-written in the brand's own voice, without changing what it says. Use it as the QA pass on copy that didn't come through mos-copywriting or mos-content-writer: a freelancer's draft, an old page, ChatGPT output, something the user wrote. Saves a humanized copy beside the original. Also runs automatically inside mos-content-writer, mos-content-brief and mos-content-best-x-for-y. Built on blader/humanizer (MIT) plus digests of Wikipedia's 'Signs of AI writing' and the StoryScope research. Triggers: 'humanize this', 'humanize this content', 'make this sound human', 'remove the AI tells', 'run the humanizer', 'this sounds like AI, fix it'. NOT FOR audit-only questions ('is this AI slop?') or full pre-publish QA ('is this ready to ship?'): those go to mos-proofread. NOT FOR general text outside a MarketingOS brain (use humanizer)."
 ---
 
 # mos-content-humanizer
@@ -59,7 +59,9 @@ over the upstream patterns wherever they collide:
 1. **The brain's own rules.** The brain's `CLAUDE.md`, `.mos/config.yaml` and whatever voice or
    tone file lives in its `business/` or `reference/` folder. That voice is the "writing sample"
    upstream's *Voice* section talks about; match it.
-2. **The brief.** Never rewrite headings the brief dictates, the focus keyword and its
+2. **The brief.** With no brief, treat the original copy as the brief: its headings, links, figures,
+   offer and CTA stay, and any heading you'd change goes in the report. Strip AI tracking tags such
+   as `utm_source=chatgpt.com` from links; leave the rest of the link alone. Never rewrite headings the brief dictates, the focus keyword and its
    exact-match variants, internal and external links (anchor text included), cited figures, FAQ
    questions, CTAs, or the brief tables at the top of a draft. In a brief, never touch keyword
    data, figures, SERP-dictated headings, URLs or anchors; humanize only the copy the brief
@@ -73,17 +75,52 @@ over the upstream patterns wherever they collide:
    brief or house style requires.
 5. **Upstream patterns.** Everything else. Zero em dashes is already the house rule; keep it.
 
-Upstream's "do not add a fact" rule is absolute here: no invented stats, names, dates, quotes or
-brand claims. If a sentence needs a detail you lack, simplify it or flag
-`[NEEDS BRAND DETAIL: ...]`.
+**Never add a fact.** Upstream's "How to edit", step 2, lets you add a fact you know to be true even
+when the draft doesn't mention it. Don't: no new stats, names, dates, quotes or brand claims. If a
+sentence needs a detail you lack, simplify it or flag `[Needs brand detail: ...]`.
+
+**Claims already in the draft.** Empty praise can go. Any other claim the brief and brand files don't
+support stays in, and goes on a list for the user to decide. When a figure or finding hangs on unnamed
+"studies" or "experts", cut the phrase and put `[Needs source]` after the claim. Without that marker,
+the edit would turn a vague claim into a flat one.
+
+### Sales copy: keep what sells
+
+Landing pages, emails, ads and posts do some things on purpose that match an upstream pattern. Keep:
+
+- **An objection and its answer** (§5), when real readers raise it
+- **A contrast** (§1) that corrects something readers believe, or says who the offer is not for
+- **The offer, price, deadline, guarantee, CTA and P.S.** (§2, §16)
+- **Three items** (§6) that are all real parts of the offer
+- **Testimonials and named sources** (§17), word for word
+- **Results and earnings disclaimers** (§9)
+
+In scripts read aloud, repetition, fragments and self-answered questions are deliberate. Leave
+§2, §4, §6, §7 and §8 alone there unless the line is an empty slogan.
 
 ## Modes
 
-- **Embedded (default when mos-content-brief, mos-content-best-x-for-y or mos-content-writer
-  calls this).** Input is a draft file. Edit body prose in place per upstream *File mode*, return
-  a 3 to 6 line summary of the patterns removed. No draft or notes output.
-- **Direct (the user pastes or names copy).** Upstream *Pasted text* mode: draft, remaining
-  patterns, final rewrite. Load the brain's voice first when a brand is in play.
+| How it was called | What to do |
+|---|---|
+| **Embedded:** mos-content-brief, mos-content-best-x-for-y or mos-content-writer runs it | Edit the body prose of the draft file in place. Return a 3 to 6 line summary of the patterns removed. No other output |
+| **QA:** the user hands over a file or page that already exists | Follow the QA pass below. Never change the original |
+| **Pasted text** | Run the QA pass, then return the finished copy and the summary in the reply. Save only if asked |
+
+### The QA pass
+
+For copy that didn't come through our writers, so nothing about it has been checked.
+
+1. **Has it been done already?** A `humanizer:` line at the top of a file means `mos-copywriting` ran
+   this pass, and a name ending in `-humanized` means this skill did. If the text hasn't changed since, say so and offer `mos-proofread` instead.
+2. **Load the voice and audience** (see "Find the brain first"). Judge against the brand's voice, not
+   the draft's.
+3. **Read the whole piece, then edit** structure first, sentences last. Leave lines that already
+   work alone. Don't polish every paragraph to the same finish.
+4. **Compare with the original.** Every number, name, price, quote, link, supported claim and CTA is
+   still there and means the same thing.
+5. **Save** beside the original as `<name>-humanized.md`, then run the linter below on that file.
+6. **Report** in a few lines: the path, the main patterns removed, and any unsupported claims the
+   user needs to check. Don't score it, and don't say AI wrote it. You can't know.
 
 ## After a pass
 
