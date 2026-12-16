@@ -10,7 +10,7 @@ description: >
   Writes one `-brief.md` (guideline tables plus a SERP-driven outline) and a `research/`
   folder. Missing keys are named and skipped.
   Use when the user says "content brief", "generate brief", "new brief", "write a brief",
-  "create content brief", "SEO brief", "article brief", "blog brief" or "GEO brief".
+  "SEO brief", "article brief", "blog brief" or "GEO brief".
   NOT FOR a quick no-API copy brief (mos-copy-brief); "best X for Y" buyer's guides
   (mos-content-best-x-for-y); page optimisation; writing the article (mos-content-writer);
   proofreading (mos-proofread).
