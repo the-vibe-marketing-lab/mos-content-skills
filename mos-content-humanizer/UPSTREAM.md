@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Source | https://github.com/blader/humanizer |
-| Version | 3.1.0 |
-| Commit | 8c307f367c91bd974002f10f2be2965d642c13df |
+| Version | 5.0.0 |
+| Commit | a7d8ee075f06e624024beac0d4485b179a5e16ab |
 | License | MIT (Siqi Chen), copied to `LICENSE` |
 
 `references/humanizer.md` is upstream's `SKILL.md`, byte for byte. Do not edit it here: put
@@ -18,7 +18,18 @@ python3 scripts/sync_upstream.py --ref <sha-or-tag>
 ```
 
 The script refreshes `references/humanizer.md` and `LICENSE` and rewrites the table above.
-Read the diff before committing: everyone who installs mos-content-skills receives it.
+Read the diff before committing: everyone who installs mos-content-skills receives it. Then:
+
+1. Check every upstream rule and section number (§) that `SKILL.md` and the two digests mention still
+   says what they claim. Version 5 reversed the rule on adding facts and dropped the named modes.
+2. Update the `mos-copywriting` skill (mos-copywriting-skills repo) to the same commit. It carries
+   its own copy so it works without this pack.
+
+To see whether a newer version exists, compare this with the commit above:
+
+```bash
+git ls-remote https://github.com/blader/humanizer HEAD
+```
 
 ## Other references (digests, not vendored copies)
 
